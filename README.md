@@ -1,8 +1,12 @@
+![Vice Vehicle Armor — a red pickup crossing a spike strip with five impact marks on the windshield](cover-v3.png)
+
 # Vice Vehicle Armor
 
 **English** · [Русский](README.ru.md)
 
 Buy armored glass and bulletproof tires at a workshop in GTA VI Story Mode. Each purchase stays with the vehicle you brought in. You can put bulletproof tires on Jason’s pickup and fit both upgrades to another car, even if it’s the same model.
+
+> **The bodywork stays stock.** Even with both upgrades fitted, bullets can still hit you through the roof or other metal body panels.
 
 [**Download Vice Vehicle Armor 1.0.0 for Windows x64**](https://github.com/tsikunov-artemy/vice-vehicle-armor/releases/download/v1.0.0/ViceVehicleArmor-1.0.0.zip)
 
@@ -28,7 +32,7 @@ Drive the vehicle you want to upgrade into a workshop. Open **Кузов → Б�
 
 Buy either upgrade or both. To remove one, return to the same menu and select the stock part. Save your game after making changes.
 
-The mod makes the game’s own parts available to buy. The game handles installation and saving. Your car can still take damage. The mod leaves vehicle weight, acceleration and top speed unchanged. Available options can vary by vehicle and workshop.
+The mod makes the game’s own parts available to buy. The game handles installation and saving. The mod leaves vehicle weight, acceleration and top speed unchanged. Available options can vary by vehicle and workshop.
 
 ## If the menu is missing
 
