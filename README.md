@@ -14,7 +14,7 @@ Built for GTA VI **1.0.2.1**. The mod’s in-game labels are in Russian. The men
 
 ## Installation
 
-Save your progress in a separate slot and close the game. Extract the ZIP. You only need `ViceVehicleArmor.asi`. If you used WorkshopGlass, disable it first so the two versions don’t load together.
+Save your progress in a separate slot and close the game. Extract the ZIP. You only need `ViceVehicleArmor.asi`.
 
 - **Tequila** — open Mods → Install Mod, select `ViceVehicleArmor.asi` and make sure it’s enabled.
 - **VODKA** — place `ViceVehicleArmor.asi` in the `mods` folder next to `vodka.exe`.
