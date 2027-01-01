@@ -66,7 +66,7 @@ static void registerEntries(uintptr_t b){
 }
 static DWORD WINAPI startup(void*){
     try{
-        if(auto f=_wfopen(logfile,L"w")){fputs("Vice Vehicle Armor 1.0.0 | GTA VI 1.0.2.1\n",f);fclose(f);}
+        if(auto f=_wfopen(logfile,L"w")){fputs("Vice Vehicle Armor 1.1.0 | GTA VI 1.0.2.1\n",f);fclose(f);}
         uintptr_t b=0;
         for(int i=0;i<300&&!b;++i){b=locate();if(!b) Sleep(100);}
         if(!b){report("Supported game image not found");return 0;}
@@ -81,7 +81,7 @@ static DWORD WINAPI startup(void*){
         if(!titles->install((void*)(b+0x0375D280u),(void*)&textLookup,bytes,7,std::nullopt,&err,&originalText)){
             report("Cannot register Russian labels");report(err.c_str());
         }
-        report("Glass and tyres only. Ready. Waiting for shop tables.");
+        report("Glass, tyres and stock body armor I-IV. Ready. Waiting for shop tables.");
         unsigned last=0;
         std::array<bool,labels.size()> seen{};
         for(unsigned i=0;;++i){

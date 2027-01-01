@@ -1,20 +1,20 @@
-![Vice Vehicle Armor — a red pickup crossing a spike strip with five impact marks on the windshield](cover-v3.png)
+![Vice Vehicle Armor — a pickup with impact marks on the windshield, hood and door](cover-v4.png)
 
-# Vice Vehicle Armor
+# Vice Vehicle Armor | GTA VI vehicle armor mod
 
 **English** · [Русский](README.ru.md)
 
-Buy armored glass and bulletproof tires at a workshop in GTA VI Story Mode. Each purchase stays with the vehicle you brought in. You can put bulletproof tires on Jason’s pickup and fit both upgrades to another car, even if it’s the same model.
+Buy body armor, armored glass and bulletproof tires at a workshop in GTA VI Story Mode. Fit all three upgrades to Jason’s Bobcat or just put bulletproof tires on your getaway car. Each purchase stays with the vehicle you brought in, even if you own two of the same model.
 
-> **The bodywork stays stock.** Even with both upgrades fitted, bullets can still hit you through the roof or other metal body panels.
+**New in 1.1.0** — Choose one of four body armor levels or switch back to stock. GTA VI handles damage. Even with armor fitted, a shot can still reach the driver or passengers.
 
-[**Download Vice Vehicle Armor 1.0.0 for Windows x64**](https://github.com/tsikunov-artemy/vice-vehicle-armor/releases/download/v1.0.0/ViceVehicleArmor-1.0.0.zip)
+[**Download Vice Vehicle Armor 1.1.0 for Windows x64**](https://github.com/tsikunov-artemy/vice-vehicle-armor/releases/download/v1.1.0/ViceVehicleArmor-1.1.0.zip)
 
 Built for GTA VI **1.0.2.1**. The mod’s in-game labels are in Russian. The menu guide below includes English translations.
 
-## Installation
+## Installing or updating with Tequila or VODKA
 
-Save your progress in a separate slot and close the game. Extract the ZIP. You only need `ViceVehicleArmor.asi`.
+Save your progress in a separate slot and close the game. Extract the ZIP. You only need `ViceVehicleArmor.asi`. When updating, remove the previous version through your launcher first. Keep only one copy enabled.
 
 - **Tequila** — open Mods → Install Mod, select `ViceVehicleArmor.asi` and make sure it’s enabled.
 - **VODKA** — place `ViceVehicleArmor.asi` in the `mods` folder next to `vodka.exe`.
@@ -29,10 +29,11 @@ Drive the vehicle you want to upgrade into a workshop. Open **Кузов → Б�
 | --- | --- | --- |
 | Стёкла (Windows) | Armored glass. Window tint stays in its usual menu. | Set by the game |
 | Шины (Tires) | Bulletproof tires | $1,800 |
+| Кузов (Body) | Body armor I / II / III / IV | $3,000 / $6,000 / $10,000 / $15,000 |
 
-Buy either upgrade or both. To remove one, return to the same menu and select the stock part. Save your game after making changes.
+You can buy each upgrade separately. To remove one, return to the same menu and select the stock part. Save your game after making changes.
 
-The mod makes the game’s own parts available to buy. The game handles installation and saving. The mod leaves vehicle weight, acceleration and top speed unchanged. Available options can vary by vehicle and workshop.
+The mod makes the game’s own parts available to buy. The game handles installation and saving. The mod adds no custom weight, speed penalties or stat bars. Available options can vary by vehicle and workshop.
 
 ## If the menu is missing
 

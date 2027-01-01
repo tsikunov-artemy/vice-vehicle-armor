@@ -1379,7 +1379,7 @@ constexpr uint64_t kModelHash=vise::game::model_hash64("sultan");
             wr_u32(dest+4,p.slot);
             if(i) CHECK(armourLabel(p.name_label)!=nullptr && p.price==products[i].price);
         }
-        CHECK(good_mod.parts.size()==2); CHECK(good_mod.parts[0].part==kModShopGlassPart && good_mod.parts[1].part==kModShopTyrePart);
+        CHECK(good_mod.parts.size()==6); CHECK(good_mod.parts[0].part==kModShopGlassPart && good_mod.parts[1].part==kModShopTyrePart);
         CHECK(!good_mod.parts[0].has_price);
         std::string err;
         CHECK(reg.add(std::move(bad_mod), err));
@@ -1396,7 +1396,7 @@ constexpr uint64_t kModelHash=vise::game::model_hash64("sultan");
         CHECK(stats.files_rejected == 1u && stats.files_edited == 1u);
         CHECK((stats.edited_mask & (VISE_MODSHOP_EDIT_BIT_PARTS | VISE_MODSHOP_EDIT_BIT_CARS)) ==
               (VISE_MODSHOP_EDIT_BIT_PARTS | VISE_MODSHOP_EDIT_BIT_CARS));
-        for(size_t i=0;i<2;i++){
+        for(size_t i=0;i<6;i++){
             CHECK(rd_u64(parts_buf.data()+40*(i+1)+16)==kModShopSoldInBit);
             CHECK(rd_u32(parts_buf.data()+40*(i+1)+8)==armourOffer().parts[i].item);
         }
@@ -1406,7 +1406,7 @@ constexpr uint64_t kModelHash=vise::game::model_hash64("sultan");
         for(auto pair:{std::pair{kModShopKitPartsList,kModShopGlassPart},std::pair{kModShopKitSlotsList,kModShopWindowSlot}}){
             PsoListView lv{};
             CHECK(check.list_view(kModShopKitKind,6,0,pair.first,lv));
-            CHECK(lv.count==3);
+            CHECK(lv.count==(pair.first==kModShopKitPartsList?7:4));
             uint8_t bytes[4]{};
             CHECK(check.read_now(lv.elem_block,lv.elem_off+4,bytes,4));
             CHECK(rd_u32(bytes)==pair.second);
@@ -1425,7 +1425,7 @@ constexpr uint64_t kModelHash=vise::game::model_hash64("sultan");
         CHECK(separate.get_stats().edited_mask==VISE_MODSHOP_EDIT_BIT_PARTS);
         if(!only.empty()){
             CHECK(only[0].new_blocks==0);
-            for(size_t i=0;i<2;i++) CHECK(rd_u64(parts_buf.data()+40*(i+1)+16)==kModShopSoldInBit);
+            for(size_t i=0;i<6;i++) CHECK(rd_u64(parts_buf.data()+40*(i+1)+16)==kModShopSoldInBit);
             only[0].put_back(true);
             CHECK(rd_u64(parts_buf.data()+56)==0);
             wr_u64(parts_buf.data()+56,4);
@@ -1435,7 +1435,7 @@ constexpr uint64_t kModelHash=vise::game::model_hash64("sultan");
             CHECK(rd_u64(parts_buf.data()+56)==(4|kModShopSoldInBit));
             CHECK(rd_u64(parts_buf.data()+96)==0);
             CHECK(rd_u32(parts_buf.data()+88)==0xface);
-            CHECK(rd_u64(parts_buf.data()+136)==0);
+            CHECK(rd_u64(parts_buf.data()+136)==kModShopSoldInBit);
             if(!partial.empty()) partial[0].put_back(true);
         }
     }
@@ -1591,7 +1591,7 @@ constexpr uint64_t kModelHash=vise::game::model_hash64("sultan");
             // Bodywork now has 3 children (bull_par, glass_par, durability_tab)!
             CHECK(rd_u16(pages_buf.data() + 1u * 24u + 16u) == 3u);
             // Offers now has 3 pairs with 0x99990002 inserted between BULL_LIST and REAR_LIST.
-            CHECK(rd_u16(offers_rec.data() + 24u) == 3u);
+            CHECK(rd_u16(offers_rec.data() + 24u) == 4u);
 
             PsoTableEditor inspect(tbl);
             PsoListView bpv{};
@@ -1608,7 +1608,7 @@ constexpr uint64_t kModelHash=vise::game::model_hash64("sultan");
 
             PsoListView tab_children{};
             CHECK(inspect.list_view(kModShopPageShape, tb, toff, kModShopPagesList, tab_children));
-            CHECK(tab_children.count == 2u);
+            CHECK(tab_children.count == 3u);
             uint8_t link[8]{};
             CHECK(inspect.read_now(tab_children.elem_block,tab_children.elem_off,link,8));
             CHECK(rd_u64(link)==pso_ref_encode(2,5u*24u));
@@ -1621,10 +1621,10 @@ constexpr uint64_t kModelHash=vise::game::model_hash64("sultan");
             PsoListView ov{};
             CHECK(inspect.list_view(kModShopOffersShape, 8, 0u, kModShopOffersList, ov));
             uint8_t out_pairs[32]{};
-            CHECK(inspect.read_now(ov.elem_block, ov.elem_off, out_pairs, 24u));
+            CHECK(inspect.read_now(ov.elem_block, ov.elem_off, out_pairs, 32u));
             CHECK(rd_u32(out_pairs + 4u) == kModShopBullList);
-            CHECK(rd_u32(out_pairs + 12u) == tyreList);
-            CHECK(rd_u32(out_pairs + 20u) == kModShopRearList);
+            CHECK(rd_u32(out_pairs + 12u) == bodyList);
+            CHECK(rd_u32(out_pairs + 20u) == tyreList && rd_u32(out_pairs + 28u) == kModShopRearList);
 
             if (!c.empty())
                 c[0].put_back(true);
@@ -1681,7 +1681,7 @@ constexpr uint64_t kModelHash=vise::game::model_hash64("sultan");
         CHECK(reg.add(std::move(m), err));
         auto c = reg.apply(tbl, kPsoRootUnlocks, &BumpArena::alloc, &bump, false);
         CHECK(c.size() == 1u);
-        CHECK(rd_u16(ebuf.data() + 16u) == 2u);
+        CHECK(rd_u16(ebuf.data() + 16u) == 6u);
         c[0].put_back(true);
         CHECK(rd_u16(ebuf.data() + 16u) == 1u);
     }
@@ -1815,9 +1815,9 @@ constexpr uint64_t kModelHash=vise::game::model_hash64("sultan");
                         PsoTableEditor inspect(tbl);
             PsoListView prices{};
             CHECK(inspect.list_view(kPsoRootPrices,0,0,kModShopPriceLists[1],prices));
-            CHECK(prices.count==2);
+            CHECK(prices.count==6);
             const auto offer=armourOffer();
-            for(size_t i=0;i<2;i++){
+            for(size_t i=0;i<6;i++){
                 uint32_t idx=0;
                 CHECK(inspect.find_key(kPsoRootPrices,0,0,kModShopPriceLists[1],offer.parts[i].item,&idx));
                 uint8_t amount[4]{};
@@ -1933,11 +1933,11 @@ constexpr uint64_t kModelHash=vise::game::model_hash64("sultan");
             CHECK(armour.add(armourOffer(),err));
             auto edits=armour.apply(tbl,kPsoRootItems,&BumpArena::alloc,&bump,false);
             CHECK(edits.size()==1);
-            CHECK(rd_u16(rbuf.data()+8)==2);
+            CHECK(rd_u16(rbuf.data()+8)==6);
             PsoTableEditor read(tbl);
             PsoListView names{};
             CHECK(read.list_view(kPsoRootItems,0,0,kModShopNameList,names));
-            CHECK(names.count==3);
+            CHECK(names.count==7);
             for(const auto& part:armourOffer().parts){
                 uint32_t ix=0;
                 CHECK(read.find_key(kPsoRootItems,0,0,kModShopNameList,part.item,&ix));

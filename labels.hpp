@@ -10,7 +10,7 @@ struct LabelRow {
     LocalEntry text{};
     std::atomic<unsigned> hits{0};
 };
-static std::array<LabelRow,4+2*std::size(products)> labels;
+static std::array<LabelRow,5+2*std::size(products)> labels;
 static bool prepareLabels(const void* const* vt){
     size_t i=0;
     auto add=[&](uint32_t key){
@@ -20,7 +20,7 @@ static bool prepareLabels(const void* const* vt){
         labels[i++].text={vt,armourLabel(key)};
         return true;
     };
-    for(auto key:{armourTab,glassList,tyreList,kModShopGlassItem}) if(!add(key))return false;
+    for(auto key:{armourTab,glassList,tyreList,bodyList,kModShopGlassItem}) if(!add(key))return false;
     for(const auto& row:products) if(!add(modshop_joaat(row.id))||!add(row.part))return false;
     return i==labels.size();
 }
